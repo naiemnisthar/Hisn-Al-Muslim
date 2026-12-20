@@ -39,6 +39,10 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+/* No zooming: block pinch and double-tap zoom, keep text size fixed */
+html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, button, a, input, select, textarea, label { touch-action: manipulation; }
+input, select, textarea { font-size: 16px !important; } /* below 16px iOS zooms on focus */
 body {
   background: var(--bg);
   color: var(--ink);

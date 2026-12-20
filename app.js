@@ -2,6 +2,19 @@
 (() => {
   'use strict';
 
+  // Keep the layout fixed: block every kind of zoom (pinch, double-tap, ctrl+wheel, ctrl +/-).
+  (() => {
+    const stop = (e) => e.preventDefault();
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach((t) => document.addEventListener(t, stop, { passive: false }));
+    document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
+    // Double-tap zoom is turned off by touch-action: manipulation in styles.css, so fast taps on the counter still register.
+    document.addEventListener('dblclick', stop, { passive: false });
+    window.addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive: false });
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && ['+', '=', '-', '_', '0'].includes(e.key)) e.preventDefault();
+    });
+  })();
+
   const $ = (sel, el = document) => el.querySelector(sel);
   const view = $('#view');
   const STORE = 'hisn-daily:v1';
