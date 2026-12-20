@@ -1,5 +1,5 @@
 /* Hisn Daily service worker: offline-first app shell, cached fonts. */
-const VERSION = 'hisn-daily-v4';
+const VERSION = 'hisn-daily-v5';
 const SHELL = [
   '/', '/index.html', '/styles.css', '/app.js', '/data/hisn.json', '/vendor/adhan.umd.min.js',
   '/manifest.webmanifest', '/icons/logo.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/favicon-32.png',

@@ -44,6 +44,7 @@
     { id: 'moment', name: 'Daily moments' },
     { id: 'situational', name: 'Feelings & needs' },
     { id: 'occasional', name: 'Occasions & travel' },
+    { id: 'extra', name: 'Extra duas' },
   ];
 
   const METHODS = {
@@ -324,7 +325,7 @@
     const chips = TIERS.map((t) => `<button class="chip clay-sm ${libFilter.tier === t.id ? 'on' : ''}" data-tier="${t.id}">${t.name}</button>`).join('');
     view.innerHTML = `<section class="view">
       <h1 style="margin-top:12px;font-size:26px">Library</h1>
-      <p class="muted" style="margin-top:4px">All 132 chapters of Hisn al-Muslim</p>
+      <p class="muted" style="margin-top:4px">All 132 chapters of Hisn al-Muslim, plus extra duas</p>
       <label class="search clay-pressed">${ICONS.search}<input id="q" type="search" placeholder="Search: anxiety, travel, rain…" value="${esc(libFilter.q)}" aria-label="Search chapters"></label>
       <div class="chips">${chips}</div>
       <div class="list" id="chapters" style="margin-top:12px"></div>
@@ -336,7 +337,7 @@
           c.items.some((i) => i.en.toLowerCase().includes(q))));
       $('#chapters').innerHTML = list.length ? list.map((c) => `
         <a class="chapter-row clay-sm tappable" href="#/chapter/${c.id}">
-          <span class="num clay-pressed">${c.id}</span>
+          <span class="num clay-pressed">${c.extra ? '+' : c.id}</span>
           <span><h3>${esc(c.en)}</h3><p class="ar-sub" lang="ar">${esc(c.ar)}</p></span>
           <span class="count">${c.items.length}</span>
         </a>`).join('') : '<p class="muted" style="text-align:center;padding:30px">No chapters match that search.</p>';
@@ -352,16 +353,17 @@
     view.innerHTML = `<section class="view">
       <div class="session-head">
         <a href="#/library" class="icon-btn clay-sm" aria-label="Back to library">${ICONS.back}</a>
-        <div><p class="muted">Chapter ${c.id}</p><h1>${esc(c.en)}</h1></div>
+        <div><p class="muted">${c.extra ? 'Extra dua · not part of Hisn al-Muslim' : `Chapter ${c.id}`}</p><h1>${esc(c.en)}</h1></div>
       </div>
       <p class="ar-sub" lang="ar" dir="rtl" style="font-family:Amiri,serif;font-size:22px;margin:12px 4px 18px;color:var(--ink-soft)">${esc(c.ar)}</p>
       <div class="stack">${c.items.map((it, i) => `
         <article class="dhikr clay">
           <p class="ar" lang="ar" dir="rtl">${esc(it.ar)}</p>
           ${it.eve ? `<div class="note clay-pressed"><span class="ar-note" lang="ar" dir="rtl">${esc(it.eve)}</span></div>` : ''}
+          ${it.tr ? `<p class="tr">${esc(it.tr)}</p>` : ''}
           ${state.settings.showEn && it.en ? `<p class="en">${esc(it.en)}</p>` : ''}
           <span class="item-count clay-pressed">${it.n > 1 ? `Repeat ${it.n}×` : 'Once'}</span>
-          <p class="ref">Hisn al-Muslim · chapter ${c.id}, no. ${i + 1}</p>
+          <p class="ref">${c.extra ? 'Extra dua, added to this app' : `Hisn al-Muslim · chapter ${c.id}, no. ${i + 1}`}</p>
         </article>`).join('')}
       </div>
     </section>`;

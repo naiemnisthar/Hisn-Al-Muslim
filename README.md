@@ -6,7 +6,7 @@ A calm, minimal habit web app for the daily adhkar of *Hisn al-Muslim* (Fortress
 
 - **Today**: four daily routines (waking up, morning, evening, before sleep) plus after-salah adhkar. Each opens in its prayer-time window: morning from Fajr to Dhuhr, evening from Asr to Isha, sleep from Isha or your bedtime.
 - **Session**: one dhikr per screen, Arabic with optional English, and a big tap counter for repetitions (3×, 7×, 33×, 100×). The evening session shows the evening wording where it differs.
-- **Library**: all 132 chapters, searchable, grouped into daily anchors, daily moments, feelings and needs, and occasions and travel.
+- **Library**: all 132 chapters, searchable, grouped into daily anchors, daily moments, feelings and needs, and occasions and travel, plus an "Extra duas" group for duas from outside the book (such as the dua for guidance).
 - **Progress**: a 7-day grid, a monthly calendar, and gentle counts. There are no punishing streaks.
 - **Settings**: location (GPS or manual), calculation method, Asr madhab, bedtime, translation on or off, Arabic size, and light, dark or auto theme. You can also export or reset your data.
 - Installable (PWA), works offline, and has no accounts or tracking. Progress stays in the browser.
@@ -38,7 +38,7 @@ You can deploy in either of these ways:
 | `index.html` | App shell |
 | `styles.css` | Claymorphism theme (light and dark) |
 | `app.js` | Router, views, prayer windows, progress |
-| `data/hisn.json` | 132 chapters and 267 adhkar, Arabic and English, with repeat counts |
+| `data/hisn.json` | 132 chapters and 267 adhkar, Arabic and English, with repeat counts, plus extra duas (`"extra": true`, id 1001+) |
 | `vendor/adhan.umd.min.js` | Prayer-time calculation ([adhan-js](https://github.com/batoulapps/adhan-js), MIT) |
 | `icons/` | Logo (SVG) and PNG app icons |
 | `sw.js`, `manifest.webmanifest` | Offline support and install |
