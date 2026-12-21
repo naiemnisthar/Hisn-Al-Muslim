@@ -5,6 +5,7 @@ A calm, minimal habit web app for the daily adhkar of *Hisn al-Muslim* (Fortress
 ## What it does
 
 - **Today**: four daily routines (waking up, morning, evening, before sleep) plus after-salah adhkar. Each opens in its prayer-time window: morning from Fajr to Dhuhr, evening from Asr to Isha, sleep from Isha or your bedtime.
+- **Meaning and benefits**: 92 adhkar, including most of the morning and evening set, open the hadith they come from, with its explanation and benefits from [HadeethEnc.com](https://hadeethenc.com). It works offline.
 - **Session**: one dhikr per screen, Arabic with optional English, and a big tap counter for repetitions (3×, 7×, 33×, 100×). The evening session shows the evening wording where it differs.
 - **Library**: all 132 chapters, searchable, grouped into daily anchors, daily moments, feelings and needs, and occasions and travel, plus an "Extra duas" group for duas from outside the book (such as the dua for guidance).
 - **Progress**: a 7-day grid, a monthly calendar, and gentle counts. There are no punishing streaks.
@@ -48,6 +49,7 @@ You can deploy in either of these ways:
 - The book is *Hisn al-Muslim* by Sa'id ibn Ali ibn Wahf al-Qahtani.
 - Arabic and English text come from the [Islamic Pro Azkar API](https://github.com/YousefAsalya/Islamic-Pro-azkar-API) dataset (MIT, see `data/DATASET-LICENSE.txt`), which compiles hisnmuslim.com data.
 - Two cleanups were applied. The doubled brackets were removed, and "Hasbiyallah" was set to 7 repetitions, as its own text states.
+- Hadith explanations come from [HadeethEnc.com](https://hadeethenc.com), by the IslamHouse.com team. Their terms allow free use if the text stays unchanged and the source is cited. When HadeethEnc publishes an update, download the English SQLite file from their downloads page and run `python3 tools/build_hadeethenc.py en.sqlite`.
 - Full hadith references are at [sunnah.com/hisn](https://sunnah.com/hisn).
 - Please have the wording reviewed by a trusted scholar before a public launch.
 

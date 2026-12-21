@@ -29,6 +29,7 @@
   const TRACKED = ['wake', 'morning', 'evening', 'sleep'];
 
   const ICONS = {
+    book: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5a.5.5 0 0 0 0 1H20v2H6.5A2.5 2.5 0 0 1 4 19.5zM8 6v2h8V6z"/></svg>',
     sunrise: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 18h18v2H3zM12 8a6 6 0 0 1 6 6v2H6v-2a6 6 0 0 1 6-6Zm-1-6h2v4h-2zM3.5 6.9l1.4-1.4 2.8 2.8-1.4 1.4zm13.4 1.4 2.8-2.8 1.4 1.4-2.8 2.8z"/></svg>',
     sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path fill="currentColor" d="M11 1h2v4h-2zm0 18h2v4h-2zM1 11h4v2H1zm18 0h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8L7 8.4zm11.4 11.4 1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4L17 8.4z"/></svg>',
     sunset: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 18h18v2H3zm3-2a6 6 0 0 1 12 0zM11 3h2v3.6l1.6-1.6 1.4 1.4L12 10.4 8 6.4 9.4 5 11 6.6z"/></svg>',
@@ -236,6 +237,29 @@
     bindInstall();
   }
 
+  /* ---------- HadeethEnc explanations ---------- */
+  // Hadith text, explanation and benefits from HadeethEnc.com, shown unchanged and with their source.
+  let EXPLAIN = null;
+  function explainPanel(chapterId, itemIndex) {
+    if (!EXPLAIN) return '';
+    const id = EXPLAIN.matches[`${chapterId}:${itemIndex}`];
+    const h = id && EXPLAIN.hadiths[id];
+    if (!h) return '';
+    const hints = h.hints.length ? `<h4>Benefits</h4><ul>${h.hints.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+    return `<details class="explain clay-pressed">
+      <summary>${ICONS.book}<span>Meaning and benefits</span></summary>
+      <div class="explain-body">
+        <h4>The hadith</h4>
+        <p>${esc(h.hadeeth)}</p>
+        <p class="explain-meta">${esc(h.attribution)} · ${esc(h.grade)}</p>
+        <h4>Explanation</h4>
+        <p>${esc(h.explanation)}</p>
+        ${hints}
+        <p class="explain-src">Source: <a href="${esc(h.url)}" target="_blank" rel="noopener">HadeethEnc.com</a>, Encyclopedia of Translated Prophetic Hadiths. Text shown unchanged.</p>
+      </div>
+    </details>`;
+  }
+
   function startSession(id) {
     const r = routine(id);
     if (!r) return location.hash = '#/';
@@ -271,6 +295,7 @@
         <p class="ar" lang="ar" dir="rtl" ${eveNote ? 'style="opacity:.55;font-size:calc(var(--ar-size)*.8)"' : ''}>${esc(it.ar)}</p>
         ${state.settings.showEn && it.en ? `<p class="en">${esc(it.en)}</p>` : ''}
         <p class="ref">Hisn al-Muslim · chapter ${it.chapter}, no. ${it.pos}</p>
+        ${explainPanel(it.chapter, it.pos - 1)}
       </article>
       <p class="hint">${complete ? 'Done. Move on when you’re ready.' : target > 1 ? `Tap the circle after each repetition (${target}×)` : 'Tap the circle when you’ve said it'}</p>
       <div class="dock clay">
@@ -364,6 +389,7 @@
           ${state.settings.showEn && it.en ? `<p class="en">${esc(it.en)}</p>` : ''}
           <span class="item-count clay-pressed">${it.n > 1 ? `Repeat ${it.n}×` : 'Once'}</span>
           <p class="ref">${c.extra ? 'Extra dua, added to this app' : `Hisn al-Muslim · chapter ${c.id}, no. ${i + 1}`}</p>
+          ${c.extra ? '' : explainPanel(c.id, i)}
         </article>`).join('')}
       </div>
     </section>`;
@@ -477,6 +503,7 @@
       <div class="about clay">
         <p><b style="color:var(--ink)">Hisn Daily</b> turns the daily adhkar of <i>Hisn al-Muslim</i> (Fortress of the Muslim) by Sa'id ibn Ali ibn Wahf al-Qahtani into calm, simple habits.</p>
         <p>Arabic text and English translation come from the open <a href="https://github.com/YousefAsalya/Islamic-Pro-azkar-API" target="_blank" rel="noopener">Islamic Pro Azkar API</a> dataset (MIT licence), compiled from hisnmuslim.com. Read the book with full hadith references on <a href="https://sunnah.com/hisn" target="_blank" rel="noopener">sunnah.com</a>.</p>
+        <p>Hadith explanations and benefits come from <a href="https://hadeethenc.com" target="_blank" rel="noopener">HadeethEnc.com</a>, by the team behind <a href="https://islamhouse.com" target="_blank" rel="noopener">IslamHouse.com</a>, and are shown unchanged.</p>
         <p>Prayer times are calculated on your device with <a href="https://github.com/batoulapps/adhan-js" target="_blank" rel="noopener">adhan-js</a>. Please check wording and times with a trusted local source.</p>
       </div>
     </section>`;
@@ -560,6 +587,13 @@
     }
     window.addEventListener('hashchange', route);
     route();
+    // Explanations are optional: load them after the first screen, then redraw so panels appear.
+    fetch('/data/hadeethenc-en.json').then((r) => r.json()).then((x) => {
+      EXPLAIN = x;
+      const tab = (location.hash.replace(/^#\/?/, '') || '').split('/')[0];
+      if (tab === 'chapter') route();
+      else if (tab === 'session' && session) renderSession();
+    }).catch(() => {});
     // Refresh the Today view when a window opens or the day changes.
     setInterval(() => { if (!location.hash || location.hash === '#/') renderToday(); }, 60 * 1000);
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
