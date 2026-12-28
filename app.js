@@ -417,7 +417,7 @@
     for (let d = 1; d <= daysInMonth; d++) {
       const k = dayKey(new Date(now.getFullYear(), now.getMonth(), d));
       const n = TRACKED.filter((id) => state.log[k] && state.log[k][id]).length;
-      const bg = n ? `color-mix(in srgb, var(--accent) ${40 + n * 15}%, var(--surface-2))` : 'var(--surface-2)';
+      const bg = n ? `color-mix(in srgb, var(--accent-fill) ${40 + n * 15}%, var(--surface-2))` : 'var(--surface-2)';
       monthCells.push(`<span class="m ${n ? 'on' : 'clay-pressed'}" style="background:${bg}">${d}</span>`);
     }
 
