@@ -149,24 +149,15 @@
   /* ---------- Rings ---------- */
   function ring(pct, color, done) {
     const r = 19, c = 2 * Math.PI * r;
-    return `<svg class="ring" viewBox="0 0 46 46" aria-hidden="true">
-      <circle class="track" cx="23" cy="23" r="${r}"/>
-      <circle class="fill" cx="23" cy="23" r="${r}" stroke="${color}" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}"/>
-      ${done ? '<path class="check" d="M16 23.5l5 5 9-10"/>' : ''}
-    </svg>`;
+    const arc = pct ? `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="${r}" stroke="${color}" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}"/></svg>` : '';
+    return `<span class="ring ${done ? 'done' : ''}" aria-hidden="true">${arc}<i ${done ? `style="background:${color}"` : ''}>${done ? '<svg viewBox="0 0 16 16"><path class="check" d="M3.5 8.5l3 3 6-6.5"/></svg>' : ''}</i></span>`;
   }
 
   function dayPie(key) {
     const entry = state.log[key] || {};
-    const parts = TRACKED.map((id, i) => {
-      const on = !!entry[id];
-      const a0 = (i / 4) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / 4) * 2 * Math.PI - Math.PI / 2;
-      const R = 15, cx = 17, cy = 17, g = 0.09;
-      const x0 = cx + R * Math.cos(a0 + g), y0 = cy + R * Math.sin(a0 + g);
-      const x1 = cx + R * Math.cos(a1 - g), y1 = cy + R * Math.sin(a1 - g);
-      return `<path d="M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${on ? ROUTINE_STYLE[id].color : 'var(--surface-2)'}"/>`;
-    }).join('');
-    return `<svg class="pie" viewBox="0 0 34 34" aria-hidden="true">${parts}</svg>`;
+    if (!TRACKED.some((id) => entry[id])) return '<span class="pie empty" aria-hidden="true"></span>';
+    const stops = TRACKED.map((id, i) => `${entry[id] ? ROUTINE_STYLE[id].color : 'var(--surface-2)'} ${i * 25}% ${(i + 1) * 25}%`).join(', ');
+    return `<span class="pie" style="background:conic-gradient(${stops})" aria-hidden="true"></span>`;
   }
 
   /* ---------- Views ---------- */
@@ -286,7 +277,7 @@
     view.innerHTML = `<section class="view">
       <div class="session-head">
         <a href="#/" class="icon-btn clay-sm" aria-label="Back to today">${ICONS.back}</a>
-        <span class="badge" style="width:46px;height:46px;border-radius:16px;display:grid;place-items:center;color:#fff;background:${st.color}">${ICONS[st.icon].replace('<svg', '<svg width="24" height="24"')}</span>
+        <span class="badge sm" style="background:${st.color}">${ICONS[st.icon]}</span>
         <div><h1>${esc(r.name)}</h1><p class="muted">${index + 1} of ${items.length}</p></div>
       </div>
       <div class="progressbar clay-pressed"><span style="width:${pct}%;background:${st.color}"></span></div>
@@ -426,8 +417,8 @@
     for (let d = 1; d <= daysInMonth; d++) {
       const k = dayKey(new Date(now.getFullYear(), now.getMonth(), d));
       const n = TRACKED.filter((id) => state.log[k] && state.log[k][id]).length;
-      const bg = n ? `color-mix(in srgb, var(--accent) ${25 + n * 18}%, var(--surface-2))` : 'var(--surface-2)';
-      monthCells.push(`<span class="m ${n ? 'clay-sm' : 'clay-pressed'}" style="background:${bg};${n >= 3 ? 'color:var(--accent-ink)' : ''}">${d}</span>`);
+      const bg = n ? `color-mix(in srgb, var(--accent) ${40 + n * 15}%, var(--surface-2))` : 'var(--surface-2)';
+      monthCells.push(`<span class="m ${n ? 'on' : 'clay-pressed'}" style="background:${bg}">${d}</span>`);
     }
 
     view.innerHTML = `<section class="view">
