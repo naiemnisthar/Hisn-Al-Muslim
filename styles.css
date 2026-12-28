@@ -7,8 +7,8 @@
   --surface-2: #C1B9B0;
   --ink: #261C1D;
   --ink-soft: #4C4341;
-  --accent: #5E2430;
-  --accent-fill: #5E2430; /* solid maroon for buttons, counter and switches */
+  --accent: #47191F;
+  --accent-fill: #47191F; /* solid maroon for buttons, counter and switches */
   --accent-ink: #EFE9DC;
   --on-color: #F1EBDF;
   --gold: #A9853F;
@@ -40,7 +40,7 @@
   --ink: #E3DCD8;
   --ink-soft: #A99F9C;
   --accent: #C08A90;
-  --accent-fill: #7A3340;
+  --accent-fill: #662A32;
   --accent-ink: #F1E6DC;
   --gold: #9C7B3C;
   --wake: #9A7638;

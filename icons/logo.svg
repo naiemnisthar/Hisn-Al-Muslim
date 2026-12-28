@@ -8,11 +8,11 @@
       <feMerge><feMergeNode in="d"/><feMergeNode in="lo"/></feMerge>
     </filter>
   </defs>
-  <rect width="512" height="512" rx="120" fill="#5E2430"/>
+  <rect width="512" height="512" rx="120" fill="#47191F"/>
   <g transform="translate(256 256) scale(1.14) translate(-256 -262)">
   <g filter="url(#clay)" fill="#DDD3BF" stroke="#DDD3BF" stroke-width="28" stroke-linejoin="round">
     <path d="M136 386V146h44v52h54v-52h44v52h54v-52h44v240z"/>
   </g>
-  <path fill="#5E2430" d="M212 400V312C212 280 236 262 256 240C276 262 300 280 300 312V400z"/>
+  <path fill="#47191F" d="M212 400V312C212 280 236 262 256 240C276 262 300 280 300 312V400z"/>
   </g>
 </svg>
